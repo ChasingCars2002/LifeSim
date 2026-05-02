@@ -1,0 +1,2 @@
+import { PlayerProfile, RiskTolerance } from './types';
+export function projectPath(profile:PlayerProfile,path:RiskTolerance){const growth=path==='safe'?0.01:path==='balanced'?0.018:0.028;const stress=path==='safe'?38:path==='balanced'?52:66;const net=(profile.savings-profile.debt)+(profile.monthlyIncome-profile.fixedExpenses-profile.variableExpenses)*12*(1+growth);const goal=Math.max(8,Math.min(92,35+(growth*1200)));return {netWorth:net,stress,goalProgress:goal};}
